@@ -1,0 +1,9 @@
+node_modules
+dist
+.idea
+CLAUDE.md
+npm-debug.log*
+*.log
+.DS_Store
+.env
+.env.local
