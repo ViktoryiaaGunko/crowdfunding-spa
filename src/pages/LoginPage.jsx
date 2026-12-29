@@ -19,6 +19,7 @@ function LoginPage() {
       const response = await login({ username, password, expiresInMins: 60 }).unwrap();
       const { accessToken, ...user } = response;
 
+      // change state via action
       dispatch(
         setCredentials({
           user: {

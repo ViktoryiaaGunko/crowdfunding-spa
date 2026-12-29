@@ -1,4 +1,22 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { getLocationMeta } from '@/data/locationsMeta';
+
+// Преобразует товар DummyJSON в модель краудфандинг-проекта
+// и обогащает его локацией из locationsMeta.js.
+function mapProductToProject(product) {
+  const location = getLocationMeta(product.id);
+
+  return {
+    id: product.id,
+    title: product.title,
+    description: product.description,
+    image: product.thumbnail || product.images?.[0] || '',
+    price: product.price,
+    category: product.category,
+    rating: product.rating,
+    ...location,
+  };
+}
 
 export const baseApi = createApi({
   reducerPath: 'baseApi',
@@ -21,7 +39,24 @@ export const baseApi = createApi({
         body: credentials,
       }),
     }),
+    getProjects: builder.query({
+      query: () => ({
+        url: '/products?limit=12',
+        method: 'GET',
+      }),
+      transformResponse: (response) => {
+        const products = Array.isArray(response?.products) ? response.products : [];
+        return products.map(mapProductToProject);
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({ type: 'Products', id })),
+              { type: 'Products', id: 'LIST' },
+            ]
+          : [{ type: 'Products', id: 'LIST' }],
+    }),
   }),
 });
 
-export const { useLoginMutation } = baseApi;
+export const { useLoginMutation, useGetProjectsQuery } = baseApi;

@@ -20,7 +20,7 @@ function readUser() {
   }
 }
 
-function writeToStorage(accessToken, user) {
+function writeToLocalStorage(accessToken, user) {
   try {
     if (accessToken) {
       localStorage.setItem(TOKEN_KEY, accessToken);
@@ -46,17 +46,18 @@ const initialState = {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
+  // change state
   reducers: {
     setCredentials(state, action) {
       const { user, accessToken } = action.payload;
       state.user = user;
       state.accessToken = accessToken;
-      writeToStorage(accessToken, user);
+      writeToLocalStorage(accessToken, user);
     },
     logout(state) {
       state.user = null;
       state.accessToken = null;
-      writeToStorage(null, null);
+      writeToLocalStorage(null, null);
     },
   },
 });

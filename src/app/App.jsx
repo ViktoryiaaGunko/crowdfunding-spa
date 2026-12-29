@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from '@/components/ProtectedRoute';
+import Layout from '@/components/Layout/Layout';
 import LoginPage from '@/pages/LoginPage';
 import HomePage from '@/pages/HomePage';
 import LocationsPage from '@/pages/LocationsPage';
@@ -13,37 +14,17 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
 
         <Route
-          path="/"
           element={
             <ProtectedRoute>
-              <HomePage />
+              <Layout />
             </ProtectedRoute>
           }
-        />
-        <Route
-          path="/locations"
-          element={
-            <ProtectedRoute>
-              <LocationsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/shop"
-          element={
-            <ProtectedRoute>
-              <ShopPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/projects/:id"
-          element={
-            <ProtectedRoute>
-              <ProjectDetailsPage />
-            </ProtectedRoute>
-          }
-        />
+        >
+          <Route path="/" element={<HomePage />} />
+          <Route path="/locations" element={<LocationsPage />} />
+          <Route path="/shop" element={<ShopPage />} />
+          <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+        </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
