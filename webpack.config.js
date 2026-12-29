@@ -27,7 +27,21 @@ module.exports = (env, argv) => {
         },
         {
           test: /\.css$/i,
-          use: ['style-loader', 'css-loader'],
+          use: [
+            'style-loader',
+            {
+              loader: 'css-loader',
+              options: {
+                // *.module.css обрабатываются как CSS Modules,
+                // остальные .css (например, global.css) подключаются глобально
+                modules: {
+                  auto: true,
+                  namedExport: false,
+                  exportLocalsConvention: 'as-is',
+                },
+              },
+            },
+          ],
         },
         {
           test: /\.(png|jpe?g|gif|svg|webp|ico)$/i,
