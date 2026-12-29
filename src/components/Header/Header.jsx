@@ -3,8 +3,6 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout, selectCurrentUser } from '@/features/auth/authSlice';
 import { useCartCount } from '@/hooks/useCartCount';
-import bagIcon from '@/assets/icons/bag-icon.jpg';
-import angleIcon from '@/assets/icons/angle-small-right 1.jpg';
 import fallbackAvatar from '@/assets/icons/user-avatar.jpg';
 import styles from './Header.module.css';
 
@@ -77,7 +75,19 @@ function Header() {
         </ul>
 
         <Link to="/shop" className={styles.bagLink} aria-label={`Cart, items: ${cartCount}`}>
-          <img src={bagIcon} alt="" className={styles.bagIcon} />
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#222222"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={styles.bagIcon}
+          >
+            <path d="M6 8h12l1 12H5L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
           <span className={styles.cartBadge}>{cartCount}</span>
         </Link>
 
@@ -91,7 +101,18 @@ function Header() {
             aria-label="Open user menu"
           >
             <img src={avatarSrc} alt="" className={styles.avatar} />
-            <img src={angleIcon} alt="" className={styles.angleIcon} />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#222222"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={styles.angleIcon}
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
           </button>
 
           {menuOpen && (

@@ -8,19 +8,22 @@
   pointer-events: none;
 }
 
+/* Блок навигации: 35px сверху, 100px справа, высота 46px */
 .nav {
+  position: absolute;
+  top: 35px;
+  right: 100px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 40px;
-  padding: 35px 100px 0 20px;
+  height: 46px;
   pointer-events: auto;
 }
 
-/* Первая группа: навигационные ссылки */
+/* Первый подблок: навигационные ссылки */
 .navList {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 40px;
   margin: 0;
   padding: 0;
@@ -29,44 +32,41 @@
 
 .navItem {
   display: flex;
+  align-items: flex-start;
 }
 
 .navLink {
   position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-family: var(--font-sans);
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 400;
   font-size: 24px;
   line-height: 1.2;
-  color: var(--text-primary);
+  color: #222222;
   text-decoration: none;
+  white-space: nowrap;
   opacity: 0.5;
   transition: opacity 0.2s ease;
-  white-space: nowrap;
 }
 
-.navLink:hover {
-  opacity: 0.8;
-}
-
-.navLinkActive,
-.navLinkActive:hover {
+.navLinkActive {
   opacity: 1;
 }
 
+/* Линия под активной ссылкой: абсолютная, поэтому ссылки не прыгают */
 .navLinkActive::after {
   content: '';
-  display: block;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 66px;
   height: 5px;
-  margin-top: 6px;
-  background: var(--accent-green);
+  background: #68d017;
   border-radius: 4px 4px 0 0;
 }
 
-/* Вторая группа: сумка + счётчик */
+/* Второй подблок: сумка + счётчик */
 .bagLink {
   position: relative;
   display: inline-flex;
@@ -75,14 +75,14 @@
   width: 24px;
   height: 24px;
   flex-shrink: 0;
+  background: transparent;
 }
 
 .bagIcon {
   display: block;
   width: 24px;
   height: 24px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  background: transparent;
 }
 
 .cartBadge {
@@ -95,16 +95,16 @@
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  background: var(--accent-green);
+  background: #68d017;
   border-radius: 100%;
-  font-family: var(--font-sans);
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
   font-size: 11px;
   line-height: 1;
   color: #ffffff;
 }
 
-/* Третья группа: аватар + стрелка + выпадающее меню */
+/* Третий подблок: аватар + стрелка вниз + выпадающее меню */
 .profile {
   position: relative;
   display: inline-flex;
@@ -134,8 +134,7 @@
   width: 24px;
   height: 24px;
   margin-left: 10px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  background: transparent;
 }
 
 .dropdown {
@@ -144,8 +143,8 @@
   right: 0;
   min-width: 190px;
   padding: 14px;
-  background: var(--bg-main);
-  border: 2px solid var(--border-light);
+  background: #ffffff;
+  border: 2px solid #dcdcdc;
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   z-index: 110;
@@ -153,10 +152,10 @@
 
 .userName {
   margin: 0 0 10px;
-  font-family: var(--font-sans);
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
   font-size: 16px;
-  color: var(--text-heading);
+  color: #353640;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -165,10 +164,10 @@
 .logoutButton {
   width: 100%;
   padding: 8px 12px;
-  border: 2px solid var(--border-dark);
+  border: 2px solid #000000;
   border-radius: 8px;
-  background: var(--accent-green);
-  font-family: var(--font-sans);
+  background: #68d017;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
   font-size: 15px;
   color: #ffffff;
@@ -180,45 +179,11 @@
   background: var(--accent-green-hover);
 }
 
-/* Ноутбуки 1280–1440 */
-@media (max-width: 1440px) {
-  .nav {
-    padding-right: 56px;
-  }
-
-  .nav,
-  .navList {
-    gap: 32px;
-  }
-
-  .navLink {
-    font-size: 22px;
-  }
-}
-
 /* Планшеты */
-@media (max-width: 1024px) {
-  .nav {
-    padding: 30px 28px 0 20px;
-    gap: 24px;
-  }
-
-  .navList {
-    gap: 24px;
-  }
-
-  .navLink {
-    font-size: 20px;
-  }
-}
-
 @media (max-width: 768px) {
-  .header {
-    height: 96px;
-  }
-
   .nav {
-    padding: 24px 20px 0 16px;
+    top: 35px;
+    right: 20px;
     gap: 18px;
   }
 
@@ -228,6 +193,12 @@
 
   .navLink {
     font-size: 17px;
+  }
+
+  .navLinkActive::after {
+    width: 44px;
+    height: 4px;
+    bottom: -8px;
   }
 
   .avatar {
@@ -240,22 +211,12 @@
     height: 20px;
     margin-left: 6px;
   }
-
-  .navLinkActive::after {
-    width: 44px;
-    height: 4px;
-    margin-top: 4px;
-  }
 }
 
 /* Мобильные 320px+ */
 @media (max-width: 480px) {
-  .header {
-    height: 84px;
-  }
-
   .nav {
-    padding: 18px 12px 0 12px;
+    right: 12px;
     gap: 10px;
   }
 
@@ -270,7 +231,7 @@
   .navLinkActive::after {
     width: 32px;
     height: 3px;
-    margin-top: 3px;
+    bottom: -6px;
   }
 
   .bagLink,
