@@ -8,7 +8,6 @@
   pointer-events: none;
 }
 
-/* Блок навигации: 35px сверху, 100px справа, высота 46px */
 .nav {
   position: absolute;
   top: 35px;
@@ -20,7 +19,6 @@
   pointer-events: auto;
 }
 
-/* Первый подблок: навигационные ссылки */
 .navList {
   display: flex;
   align-items: flex-start;
@@ -53,7 +51,6 @@
   opacity: 1;
 }
 
-/* Линия под активной ссылкой: абсолютная, поэтому ссылки не прыгают */
 .navLinkActive::after {
   content: '';
   position: absolute;
@@ -66,7 +63,6 @@
   border-radius: 4px 4px 0 0;
 }
 
-/* Второй подблок: сумка + счётчик */
 .bagLink {
   position: relative;
   display: inline-flex;
@@ -104,7 +100,6 @@
   color: #ffffff;
 }
 
-/* Третий подблок: аватар + стрелка вниз + выпадающее меню */
 .profile {
   position: relative;
   display: inline-flex;
@@ -179,59 +174,71 @@
   background: var(--accent-green-hover);
 }
 
-/* Планшеты */
-@media (max-width: 768px) {
+@media (max-width: 1440px) {
   .nav {
-    top: 35px;
-    right: 20px;
-    gap: 18px;
+    right: 60px;
+    gap: 32px;
   }
 
   .navList {
-    gap: 18px;
+    gap: 32px;
   }
 
   .navLink {
-    font-size: 17px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav {
+    right: 40px;
+    gap: 24px;
+  }
+
+  .navList {
+    gap: 24px;
+  }
+
+  .navLink {
+    font-size: 18px;
   }
 
   .navLinkActive::after {
-    width: 44px;
-    height: 4px;
     bottom: -8px;
+    width: 52px;
+    height: 4px;
   }
 
   .avatar {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 
   .angleIcon {
     width: 20px;
     height: 20px;
-    margin-left: 6px;
+    margin-left: 8px;
   }
 }
 
-/* Мобильные 320px+ */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .nav {
-    right: 12px;
-    gap: 10px;
+    right: 20px;
+    gap: 16px;
   }
 
   .navList {
-    gap: 12px;
+    gap: 18px;
   }
 
   .navLink {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .navLinkActive::after {
-    width: 32px;
-    height: 3px;
     bottom: -6px;
+    width: 38px;
+    height: 3px;
   }
 
   .bagLink,
@@ -249,13 +256,18 @@
   }
 
   .avatar {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
 
   .angleIcon {
-    width: 16px;
-    height: 16px;
-    margin-left: 4px;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+  }
+
+  .dropdown {
+    min-width: 170px;
+    padding: 12px;
   }
 }
