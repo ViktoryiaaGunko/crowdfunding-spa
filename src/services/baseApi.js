@@ -2,15 +2,16 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { getLocationMeta } from '@/data/locationsMeta';
 
 // Преобразует товар DummyJSON в модель краудфандинг-проекта
-// и обогащает его локацией из locationsMeta.js.
+// и обогащает его названием, фото и локацией из locationsMeta.js.
+// id, description, price, category и rating остаются из ответа DummyJSON.
 function mapProductToProject(product) {
   const location = getLocationMeta(product.id);
 
   return {
     id: product.id,
-    title: product.title,
+    title: location.title || product.title,
     description: product.description,
-    image: product.thumbnail || product.images?.[0] || '',
+    image: location.image || product.thumbnail || product.images?.[0] || '',
     price: product.price,
     category: product.category,
     rating: product.rating,
